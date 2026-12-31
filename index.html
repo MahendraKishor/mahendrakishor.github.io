@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahendra Kishor</title>
+<meta name="claude:search" content="Personal academic homepage of a computer architecture PhD scholar. Opens with a round photo, short bio and a drawing of a multi-chiplet processor package with data packets moving between chiplets, then research area, dated news, a career timeline, projects, teaching, awards and contact. White with magenta accents and a deep plum contact band.">
+<meta name="description" content="Mahendra Kishor, PhD scholar in Computer Science and Engineering at IIT Hyderabad, working on data movement in multi-chiplet systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<!-- Applies the saved Light/Dark choice before the page shows, so it does not flash. -->
+<script>try{const t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.mode=t}catch(e){}</script>
+</head>
+<body>
+
+<!-- =====================================================================
+     HOW THIS FILE IS ORGANISED
+     Each part of the page is one block, marked with a big comment like:
+       ===== SECTION: NEWS =====
+     Inside each block there is a short "HOW TO EDIT" note.
+     Colours and fonts are in css/style.css, small scripts in js/script.js,
+     photos in the images/ folder. See HOW-TO-EDIT.md for more.
+     ===================================================================== -->
+
+
+<!-- ===== SECTION: TOP MENU =====
+     HOW TO EDIT: each <li> is one menu link. The part after # must match
+     the id="..." of the section it jumps to. -->
+<nav><div class="wrap">
+  <a class="brand" href="#top"><b>Mahendra</b> Kishor</a>
+  <ul>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#path">Path</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <!-- Light / Dark / Auto switch. Auto follows the visitor's device setting.
+       Its behaviour is in script.js (part 4). -->
+  <div class="theme" role="group" aria-label="Colour mode">
+    <button type="button" data-set="light" title="Light" aria-label="Light mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    <button type="button" data-set="dark" title="Dark" aria-label="Dark mode"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
+    <button type="button" data-set="auto" title="Auto (device setting)" aria-label="Auto mode, follows device setting"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg></button>
+  </div>
+</div></nav>
+
+<main class="wrap" id="top">
+
+<!-- ===== SECTION: INTRO =====
+     HOW TO EDIT:
+     - Photos: see the PHOTO COIN note just below.
+     - Bio: edit the <p> paragraphs inside <div class="bio">.
+       Words inside <b>...</b> appear bold.
+     - Buttons: each <a> in <div class="buttons"> is one button.
+       Add class="main" to the one you want filled with colour. -->
+<section class="hero">
+  <div>
+    <div class="who">
+      <!-- PHOTO COIN: click (or tap) the photo and it flips to the next one.
+           To change the photos, edit the list in data-photos below
+           (file names separated by commas, first one shows on load).
+           Square photos work best. -->
+      <button type="button" class="coin" data-photos="images/photo1.jpg,images/photo2.jpg,images/photo3.jpg,images/photo4.jpg" aria-label="Show next photo of Mahendra Kishor" title="Click to flip">
+        <img src="images/photo1.jpg" alt="Mahendra Kishor">
+      </button>
+      <div>
+        <h1><b>Mahendra</b> Kishor</h1>
+        <p class="role">PhD Scholar, Computer Science and Engineering<br>IIT Hyderabad</p>
+      </div>
+    </div>
+
+    <div class="bio">
+      <p>I am a PhD scholar in the COMPAS Lab at IIT Hyderabad, advised by <a href="https://people.iith.ac.in/abhijit.das/">Dr. Abhijit Das</a>. My research is on <b>reducing data movement in multi-chiplet systems</b>.</p>
+      <p>I hold an M.Tech in Computer Science and Engineering from <b>IIT Ropar</b> and bring over a year of experience as an Assistant Professor in computer science. My research work spans cache and memory system design, where I have built and evaluated architectures using simulators such as <b>gem5</b>, <b>ChampSim</b> and the <b>Structural Simulation Toolkit (SST)</b>.</p>
+      <p>Our research proposal was a <b>finalist for the Qualcomm Innovation Fellowship India 2026</b>.</p>
+    </div>
+
+    <div class="buttons">
+      <a class="main" href="mailto:cs26resch02005@iith.ac.in">Email me</a>
+      <a href="https://github.com/MahendraKishor">GitHub</a>
+      <a href="https://linkedin.com/in/mahendra-kishor-b878b4171/">LinkedIn</a>
+      <!-- To add a CV button: put cv.pdf in the repository, then remove the
+           comment marks around the next line.
+      <a href="cv.pdf">CV</a>
+      -->
+    </div>
+  </div>
+
+  <!-- The chip drawing. You normally don't need to edit this.
+       The small coloured squares (class="pk") are the moving data.
+       Layout follows the standard interposer-based chiplet picture used in
+       research papers: chiplets + HBM stacks linked by a network on interposer. -->
+  <figure class="chip">
+    <div class="pan">
+    <svg viewBox="0 0 640 430" role="img" aria-label="Simplified drawing of a 2.5D multi-chiplet system: three CPU chiplets and one AI accelerator chiplet sit on a silicon interposer, linked to each other and to four stacked HBM memory chips by a network on the interposer, with data moving both ways along the links.">
+      <defs><path id="p0" d="M120 146 H175"/><path id="p1" d="M120 290 H175"/><path id="p2" d="M465 146 H520"/><path id="p3" d="M465 290 H520"/><path id="p4" d="M300 146 H340"/><path id="p5" d="M300 290 H340"/><path id="p6" d="M285 200 V236"/><path id="p7" d="M450 200 V236"/></defs>
+      <rect class="ln" x="10" y="10" width="620" height="410" rx="14" stroke-width="2"/>
+      <text x="28" y="36" class="sm">Package substrate</text>
+      <rect class="box" x="40" y="52" width="560" height="330" rx="8" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <text x="56" y="76" class="sm">Silicon interposer</text>
+      <path class="ln" stroke-width="1.6" d="M120 146 H175 M120 290 H175 M465 146 H520 M465 290 H520 M300 146 H340 M300 290 H340 M285 200 V236 M450 200 V236"/>
+      <g class="box" stroke-width="2"><rect x="175" y="92" width="125" height="108" rx="5"/><rect x="340" y="92" width="125" height="108" rx="5"/><rect x="175" y="236" width="125" height="108" rx="5"/><rect x="340" y="236" width="125" height="108" rx="5"/><rect x="60" y="96" width="60" height="100" rx="4"/><rect x="60" y="240" width="60" height="100" rx="4"/><rect x="520" y="96" width="60" height="100" rx="4"/><rect x="520" y="240" width="60" height="100" rx="4"/></g>
+      <g class="box" stroke-width="1"><rect x="215" y="104" width="30" height="22" rx="2"/><rect x="215" y="132" width="30" height="22" rx="2"/><rect x="251" y="104" width="30" height="22" rx="2"/><rect x="251" y="132" width="30" height="22" rx="2"/><rect x="215" y="162" width="66" height="14" rx="2"/><rect x="183" y="130" width="22" height="32" rx="2"/><rect x="354" y="104" width="30" height="22" rx="2"/><rect x="354" y="132" width="30" height="22" rx="2"/><rect x="390" y="104" width="30" height="22" rx="2"/><rect x="390" y="132" width="30" height="22" rx="2"/><rect x="354" y="162" width="66" height="14" rx="2"/><rect x="435" y="130" width="22" height="32" rx="2"/><rect x="215" y="248" width="30" height="22" rx="2"/><rect x="215" y="276" width="30" height="22" rx="2"/><rect x="251" y="248" width="30" height="22" rx="2"/><rect x="251" y="276" width="30" height="22" rx="2"/><rect x="215" y="306" width="66" height="14" rx="2"/><rect x="183" y="274" width="22" height="32" rx="2"/><rect x="352" y="248" width="14" height="14" rx="2"/><rect x="352" y="268" width="14" height="14" rx="2"/><rect x="352" y="288" width="14" height="14" rx="2"/><rect x="372" y="248" width="14" height="14" rx="2"/><rect x="372" y="268" width="14" height="14" rx="2"/><rect x="372" y="288" width="14" height="14" rx="2"/><rect x="392" y="248" width="14" height="14" rx="2"/><rect x="392" y="268" width="14" height="14" rx="2"/><rect x="392" y="288" width="14" height="14" rx="2"/><rect x="412" y="248" width="14" height="14" rx="2"/><rect x="412" y="268" width="14" height="14" rx="2"/><rect x="412" y="288" width="14" height="14" rx="2"/><rect x="435" y="274" width="22" height="32" rx="2"/></g>
+      <path class="ln" stroke-width="1" d="M68 114 H112M68 128 H112M68 142 H112M68 156 H112M68 170 H112 M68 258 H112M68 272 H112M68 286 H112M68 300 H112M68 314 H112 M528 114 H572M528 128 H572M528 142 H572M528 156 H572M528 170 H572 M528 258 H572M528 272 H572M528 286 H572M528 300 H572M528 314 H572"/>
+      <g><text x="194" y="149" text-anchor="middle" class="xs">MC</text><text x="446" y="149" text-anchor="middle" class="xs">MC</text><text x="194" y="293" text-anchor="middle" class="xs">MC</text><text x="446" y="293" text-anchor="middle" class="xs">MC</text>
+        <text x="248" y="173" text-anchor="middle" class="xs">L3</text>
+        <text x="387" y="173" text-anchor="middle" class="xs">L3</text>
+        <text x="248" y="317" text-anchor="middle" class="xs">L3</text>
+      </g>
+      <text x="237" y="218" text-anchor="middle" class="sm">CPU chiplet</text>
+      <text x="402" y="218" text-anchor="middle" class="sm">CPU chiplet</text>
+      <text x="237" y="362" text-anchor="middle" class="sm">CPU chiplet</text>
+      <text x="402" y="362" text-anchor="middle" class="sm">AI accelerator chiplet</text>
+      <text x="90" y="212" text-anchor="middle" class="sm">HBM</text>
+      <text x="90" y="356" text-anchor="middle" class="sm">HBM</text>
+      <text x="550" y="212" text-anchor="middle" class="sm">HBM</text>
+      <text x="550" y="356" text-anchor="middle" class="sm">HBM</text>
+      <text x="320" y="404" text-anchor="middle" class="sm">Links run through the interposer (network on interposer)</text>
+      <g class="pk"><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="2.6s" begin="-0s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#p0"/></animateMotion></rect><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="3.0s" begin="-1.1s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#p1"/></animateMotion></rect><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="2.4s" begin="-0.5s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#p2"/></animateMotion></rect><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="2.8s" begin="-1.6s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#p3"/></animateMotion></rect><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="2.2s" begin="-0.4s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#p4"/></animateMotion></rect><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="2.7s" begin="-1.3s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#p5"/></animateMotion></rect><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="2.0s" begin="-0.8s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#p6"/></animateMotion></rect><rect x="-6" y="-6" width="12" height="12" rx="3"><animateMotion dur="2.3s" begin="-0.2s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;.5;1" calcMode="linear"><mpath href="#p7"/></animateMotion></rect></g>
+    </svg>
+    </div>
+    <p class="swipe">Swipe sideways to see the whole figure.</p>
+    <figcaption>A simplified 2.5D multi-chiplet system: CPU and AI accelerator chiplets on a silicon interposer, linked to each other and to HBM memory. <b>The problem:</b> each trip between chiplets is slower and uses more energy than a trip inside one chip. As systems grow to more chiplets, this data movement becomes the bottleneck. My research looks for ways to reduce it.</figcaption>
+  </figure>
+</section>
+
+
+<!-- ===== SECTION: RESEARCH =====
+     HOW TO EDIT:
+     - The big paragraph is class="lead".
+     - Each <div> inside class="areas" is one research direction box.
+     - Each <li> inside class="tools" is one tool. The first <li> is the label. -->
+<section class="row" id="research">
+  <header><h2>Research</h2><p>Reducing data movement in multi-chiplet systems</p></header>
+  <div>
+    <p class="lead">Modern processors and AI accelerators are built from many smaller chips, called chiplets, packed together. Moving data between them costs time and energy, and it is fast becoming a main limit on performance.</p>
+    <div class="areas">
+      <div><b>Interconnects and memory systems</b><span>How data moves between chiplets, and how it stays consistent across them.</span></div>
+      <div><b>Communication in large AI models</b><span>Where data exchange between accelerators takes a large share of run time.</span></div>
+    </div>
+    <ul class="tools">
+      <li>Research tools</li>
+      <li>gem5</li><li>ChampSim</li><li>Structural Simulation Toolkit (SST)</li><li>C++</li><li>Python</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- ===== SECTION: NEWS =====
+     HOW TO EDIT: each <li> is one news item. To add news, copy this line
+     to the TOP of the list and change the date and text:
+       <li><time>Jan 2027</time><span>Your news here.</span></li> -->
+<section class="row" id="news">
+  <header><h2>News</h2><p>Latest first</p></header>
+  <ul class="news">
+    <li><time>2026</time><span>Our proposal was selected as a finalist for the Qualcomm Innovation Fellowship India 2026.</span></li>
+    <li><time>May 2026</time><span>Joined the PhD program in CSE at IIT Hyderabad.</span></li>
+    <li><time>Mar 2026</time><span>Qualified GATE 2026 in Computer Science.</span></li>
+    <li><time>Aug 2025</time><span>Joined KIET Ghaziabad as Assistant Professor.</span></li>
+    <li><time>May 2024</time><span>Completed M.Tech in CSE at IIT Ropar.</span></li>
+  </ul>
+</section>
+
+
+<!-- ===== SECTION: PATH SO FAR (timeline) =====
+     HOW TO EDIT: each <div class="bar"> is one bar.
+       data-from / data-to = start and end as years with decimals
+       (2024.5 means about mid-2024). Add class "now" to colour the
+       current one. Bars are placed automatically by script.js. -->
+<section class="row" id="path">
+  <header><h2>Path so far</h2><p>Study, teaching and research</p></header>
+  <div>
+    <div class="yrs"><span>2017</span><span>2019</span><span>2021</span><span>2023</span><span>2025</span><span>2027</span></div>
+    <div class="bar" data-from="2017.6" data-to="2021.5"><i></i><span>B.Tech, CSE<small>FGIET Raebareli</small></span></div>
+    <div class="bar" data-from="2022.6" data-to="2024.4"><i></i><span>M.Tech, CSE<small>IIT Ropar</small></span></div>
+    <div class="bar" data-from="2024.43" data-to="2024.98"><i></i><span>Assistant Professor<small>PSIT Kanpur</small></span></div>
+    <div class="bar" data-from="2025.6" data-to="2026.3"><i></i><span>Assistant Professor<small>KIET Ghaziabad</small></span></div>
+    <div class="bar now" data-from="2026.33" data-to="2027"><i></i><span>PhD, CSE<small>IIT Hyderabad</small></span></div>
+  </div>
+</section>
+
+
+<!-- ===== SECTION: PROJECTS =====
+     HOW TO EDIT: each <article> is one project. Copy a whole
+     <article> ... </article> block to add a new one.
+     The GitHub icon link: change only the href="..." address.
+     Words inside <b> in the "result" line are shown in colour. -->
+<section class="row" id="projects">
+  <header><h2>Projects</h2><p>Selected work</p></header>
+  <div class="proj">
+    <article>
+      <h3>Cache replacement for graph workloads</h3>
+      <a class="gh" href="https://github.com/MahendraKishor/Cache-Replacement-Policy-Analysis-on-Graph-Data" title="View code on GitHub" aria-label="View code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <p>Compared six last-level cache replacement policies (LRU, SHIP, SRRIP, DRRIP, Hawkeye and Mockingjay) on GAP graph benchmarks such as BFS and betweenness centrality, using ChampSim. Graph workloads have irregular memory access patterns that defeat most caches.</p>
+      <div class="result">Result: <b>SRRIP</b> gave the lowest last-level cache miss rate for these workloads.</div>
+    </article>
+    <article>
+      <h3>Model compression with knowledge distillation</h3>
+      <a class="gh" href="https://github.com/MahendraKishor/MTP--Model_Compression" title="View code on GitHub" aria-label="View code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <p>M.Tech thesis at IIT Ropar. Trained a compact student network from a VGG16 teacher on CIFAR-10.</p>
+      <div class="result">Result: model size cut from 512 MB to <b>3.5 MB</b>, with accuracy at 76.58% against the teacher's 76.81%.</div>
+    </article>
+  </div>
+</section>
+
+
+<!-- ===== SECTION: TEACHING =====
+     HOW TO EDIT: each <li> is one role. <b> is the title line,
+     <span> is the line under it. Newest first. -->
+<section class="row" id="teaching">
+  <header><h2>Teaching</h2><p>Teaching and mentoring</p></header>
+  <ul class="list">
+    <li><b>Teaching Assistant, Systems for ML, IIT Hyderabad</b><span>Jul – Nov 2026 · with Dr. Abhijit Das</span></li>
+    <li><b>Assistant Professor, KIET Ghaziabad</b><span>Aug 2025 – Apr 2026 · Department of CSE (AI) · Data Structures</span></li>
+    <li><b>Assistant Professor, PSIT Kanpur</b><span>Jun 2024 – Dec 2024 · Department of CSE · Data Mining, Python</span></li>
+    <li><b>Teaching Assistant, Tinkering Lab, IIT Ropar</b><span>Jan 2023 – May 2024</span></li>
+  </ul>
+</section>
+
+
+<!-- ===== SECTION: EDUCATION ===== -->
+<section class="row" id="education">
+  <header><h2>Education</h2></header>
+  <ul class="list">
+    <li><b>PhD, Computer Science and Engineering</b><span>IIT Hyderabad · 2026 – present</span></li>
+    <li><b>M.Tech, Computer Science and Engineering</b><span>IIT Ropar · 2022 – 2024</span></li>
+    <li><b>B.Tech, Computer Science and Engineering</b><span>FGIET Raebareli · 2017 – 2021</span></li>
+  </ul>
+</section>
+
+
+<!-- ===== SECTION: RECOGNITION =====
+     HOW TO EDIT: each <li> is one award. <strong> is the big line,
+     <span> is the small line under it. -->
+<section class="row" id="awards">
+  <header><h2>Recognition</h2></header>
+  <ul class="awards">
+    <li><strong>QIF 2026</strong><span>Finalist, Qualcomm Innovation Fellowship India</span></li>
+    <li><strong>GATE 2026</strong><span>Qualified, Computer Science</span></li>
+    <li><strong>GATE 2022</strong><span>Computer Science, AIR 809</span></li>
+  </ul>
+</section>
+
+</main>
+
+
+<!-- ===== SECTION: CONTACT =====
+     HOW TO EDIT: change the email addresses and the address line. -->
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <div>
+    <p class="mail"><a href="mailto:cs26resch02005@iith.ac.in">cs26resch02005@iith.ac.in</a></p>
+    <p class="mail"><a href="mailto:jaiswalmahendra31@gmail.com">jaiswalmahendra31@gmail.com</a></p>
+    <p>Department of Computer Science and Engineering, IIT Hyderabad, Kandi, Sangareddy, Telangana 502284</p>
+    <p><a href="https://github.com/MahendraKishor">GitHub</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/mahendra-kishor-b878b4171/">LinkedIn</a></p>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><p>© <span id="year">2026</span> Mahendra Kishor</p></div></footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
